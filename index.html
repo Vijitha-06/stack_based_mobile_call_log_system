@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dialer · elegant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- beautiful theme, zero logic change ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, #f8efe4 0%, #e8edf6 70%, #d5deec 100%);
+      font-family: 'Manrope', sans-serif;
+      color: #1a1f2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    /* ----- phone card — soft glass, warm glow ----- */
+    .phone-card {
+      width: 340px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 30px 60px -20px rgba(20, 30, 50, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      padding: 28px 24px 32px;
+      transition: box-shadow 0.2s;
+    }
+
+    .display {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px 18px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid rgba(180, 190, 210, 0.25);
+    }
+
+    .display-number {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      color: #1a1f2e;
+      word-break: break-all;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .display-number.empty {
+      color: #959fb5;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      font-weight: 500;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 26px;
+      background: #c8a165;
+      margin-left: 4px;
+      vertical-align: -5px;
+      border-radius: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ----- keypad — soft, tactile, playful ----- */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .key {
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 50%;
+      background: rgba(235, 240, 250, 0.6);
+      backdrop-filter: blur(2px);
+      color: #1a1f2e;
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .key .sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #6e788f;
+      margin-top: 1px;
+    }
+
+    .key:hover {
+      background: rgba(215, 225, 245, 0.7);
+      transform: scale(1.02);
+      border-color: rgba(200, 180, 150, 0.2);
+    }
+
+    .key:active {
+      transform: scale(0.92);
+      background: rgba(200, 180, 150, 0.2);
+      box-shadow: 0 0 0 1px rgba(200, 180, 150, 0.1);
+    }
+
+    .key:focus-visible {
+      outline: 2px solid #c8a165;
+      outline-offset: 3px;
+    }
+
+    /* ----- actions — warm call, soft clear ----- */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 40px;
+      padding: 16px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      background: rgba(235, 240, 250, 0.6);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #3e465b;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:focus-visible { outline: 2px solid #1a1f2e; outline-offset: 2px; }
+
+    .btn-clear {
+      background: rgba(235, 240, 250, 0.4);
+      color: #6e788f;
+      border-color: transparent;
+    }
+
+    .btn-clear:hover:not(:disabled) {
+      background: rgba(215, 220, 235, 0.6);
+      color: #1a1f2e;
+    }
+
+    .btn-clear:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+
+    .btn-call {
+      background: linear-gradient(145deg, #dbb07b, #c89a5e);
+      border: 1px solid rgba(255, 215, 140, 0.3);
+      color: #2f2416;
+      box-shadow: 0 6px 14px rgba(200, 150, 70, 0.25);
+    }
+
+    .btn-call:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: 0 8px 18px rgba(200, 150, 70, 0.35);
+      transform: scale(1.01);
+    }
+
+    .btn-call:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+      box-shadow: none;
+    }
+
+    .btn-call svg, .btn-clear svg {
+      stroke: currentColor;
+    }
+
+    /* ----- history card — elevated, airy ----- */
+    .history-card {
+      width: 340px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 40px;
+      padding: 24px 22px 28px;
+      max-height: 560px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px -12px rgba(20, 30, 50, 0.12);
+    }
+
+    .history-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 2px;
+      color: #1a1f2e;
+      letter-spacing: -0.2px;
+    }
+
+    .history-card .subtitle {
+      font-size: 12px;
+      color: #7b859b;
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scroll-behavior: smooth;
+    }
+
+    .history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .history-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .history-list::-webkit-scrollbar-thumb {
+      background: #d0d8e8;
+      border-radius: 12px;
+    }
+
+    .history-empty {
+      color: #9aa3b9;
+      font-size: 13px;
+      text-align: center;
+      padding: 44px 10px;
+      border: 1.5px dashed rgba(180, 190, 210, 0.3);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(2px);
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 12px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.15s ease;
+      animation: slideIn 0.25s ease;
+    }
+
+    .history-item:hover {
+      background: rgba(255, 255, 255, 0.6);
+      border-color: rgba(200, 180, 160, 0.15);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .history-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(200, 180, 150, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .history-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #7b8a6b;
+    }
+
+    .history-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-number {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      color: #1a1f2e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+
+    .history-meta {
+      font-size: 11px;
+      color: #7b859b;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .history-duration {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #5f6a80;
+      background: rgba(200, 210, 230, 0.2);
+      padding: 4px 8px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    /* ----- call overlay — dreamy, deep focus ----- */
+    .call-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 25, 40, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    .call-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .call-sheet {
+      width: 300px;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .call-overlay.open .call-sheet {
+      transform: translateY(0);
+    }
+
+    .ring {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .ring::before,
+    .ring::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #dbb07b;
+      opacity: 0.4;
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    .ring::after {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .ring svg {
+      width: 48px;
+      height: 48px;
+      z-index: 2;
+      stroke: #dbb07b;
+      filter: drop-shadow(0 0 8px rgba(200, 160, 80, 0.2));
+    }
+
+    .call-number {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    .call-status {
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 34px;
+      font-weight: 500;
+    }
+
+    .call-status .dur {
+      font-family: 'IBM Plex Mono', monospace;
+      color: #dbb07b;
+      font-weight: 500;
+    }
+
+    .end-call {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #b54a3a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 8px 24px rgba(180, 60, 40, 0.4);
+    }
+
+    .end-call:hover {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+    }
+
+    .end-call:active {
+      transform: scale(0.92);
+    }
+
+    .end-call svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* responsive */
+    @media (max-width: 740px) {
+      .page {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .phone-card,
+      .history-card {
+        width: 100%;
+        max-width: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="phone-card">
+    <div class="display">
+      <div class="display-number empty" id="displayNumber">Enter a number<span class="cursor"></span></div>
+    </div>
+
+    <div class="keypad" id="keypad"></div>
+
+    <div class="actions">
+      <button class="btn btn-clear" id="clearBtn" disabled>Clear</button>
+      <button class="btn btn-call" id="callBtn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.8.9.6 0 1 .5 1 1v3.4c0 .6-.4 1-1 1C10.6 21.3 2.7 13.4 2.7 3.8c0-.6.4-1 1-1H7c.6 0 1 .4 1 1 .1 1.3.4 2.6.9 3.8.1.4.1.7-.2 1l-2.1 2.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Call
+      </button>
+    </div>
+  </div>
+
+  <div class="history-card">
+    <h2>Recent calls</h2>
+    <p class="subtitle">Calls you make this session show up here</p>
+    <ul class="history-list" id="historyList">
+      <li class="history-empty">No calls yet — dial a number to get started</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="call-overlay" id="callOverlay">
+  <div class="call-sheet">
+    <div class="ring">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.8.9.6 0 1 .5 1 1v3.4c0 .6-.4 1-1 1C10.6 21.3 2.7 13.4 2.7 3.8c0-.6.4-1 1-1H7c.6 0 1 .4 1 1 .1 1.3.4 2.6.9 3.8.1.4.1.7-.2 1l-2.1 2.2z" stroke="#dbb07b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="call-number" id="callNumber">—</div>
+    <div class="call-status" id="callStatus">Calling…</div>
+    <button class="end-call" id="endCallBtn" aria-label="End call">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M21 18.3v2.5a1.1 1.1 0 0 1-1.2 1.1A18.7 18.7 0 0 1 2.1 4.2 1.1 1.1 0 0 1 3.2 3h2.5a1.1 1.1 0 0 1 1.1 1c.1 1.2.4 2.4.8 3.5a1.1 1.1 0 0 1-.3 1.2L6 10c1.3 2.6 3.4 4.7 6 6l1.3-1.3a1.1 1.1 0 0 1 1.2-.3c1.1.4 2.3.7 3.5.8a1.1 1.1 0 0 1 1 1.1z" fill="#2a0a0e" stroke="#2a0a0e" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // ----- original logic, unchanged. only styles beautified -----
+  const KEYS = [
+    {d:'1', s:''},
+    {d:'2', s:'ABC'},
+    {d:'3', s:'DEF'},
+    {d:'4', s:'GHI'},
+    {d:'5', s:'JKL'},
+    {d:'6', s:'MNO'},
+    {d:'7', s:'PQRS'},
+    {d:'8', s:'TUV'},
+    {d:'9', s:'WXYZ'},
+    {d:'*', s:''},
+    {d:'0', s:'+'},
+    {d:'#', s:''},
+  ];
+
+  const keypadEl = document.getElementById('keypad');
+  const displayEl = document.getElementById('displayNumber');
+  const clearBtn = document.getElementById('clearBtn');
+  const callBtn = document.getElementById('callBtn');
+  const historyList = document.getElementById('historyList');
+  const callOverlay = document.getElementById('callOverlay');
+  const callNumberEl = document.getElementById('callNumber');
+  const callStatusEl = document.getElementById('callStatus');
+  const endCallBtn = document.getElementById('endCallBtn');
+
+  let currentNumber = '';
+  let history = [];
+  let timerInterval = null;
+  let callSeconds = 0;
+  let connectTimeout = null;
+
+  // build keypad
+  KEYS.forEach(({d, s}) => {
+    const btn = document.createElement('button');
+    btn.className = 'key';
+    btn.innerHTML = `${d}${s ? `<span class="sub">${s}</span>` : ''}`;
+    btn.addEventListener('click', () => pressDigit(d));
+    keypadEl.appendChild(btn);
+  });
+
+  function pressDigit(d){
+    currentNumber += d;
+    render();
+  }
+
+  function render(){
+    if (currentNumber.length === 0){
+      displayEl.classList.add('empty');
+      displayEl.innerHTML = 'Enter a number<span class="cursor"></span>';
+      clearBtn.disabled = true;
+      callBtn.disabled = true;
+    } else {
+      displayEl.classList.remove('empty');
+      displayEl.innerHTML = `${currentNumber}<span class="cursor"></span>`;
+      clearBtn.disabled = false;
+      callBtn.disabled = false;
+    }
+  }
+
+  clearBtn.addEventListener('click', () => {
+    currentNumber = '';
+    render();
+  });
+
+  callBtn.addEventListener('click', startCall);
+
+  function startCall(){
+    if (!currentNumber) return;
+    if (!/^\d{10}$/.test(currentNumber)) {
+      alert("Invalid number");
+      return;
+    }
+
+    callSeconds = 0;
+    callNumberEl.textContent = currentNumber;
+    callStatusEl.textContent = 'Calling…';
+    callOverlay.classList.add('open');
+
+    connectTimeout = setTimeout(() => {
+      timerInterval = setInterval(() => {
+        callSeconds++;
+        callStatusEl.innerHTML =
+          `Connected · <span class="dur">${formatDuration(callSeconds)}</span>`;
+      }, 1000);
+
+      callStatusEl.innerHTML =
+        `Connected · <span class="dur">${formatDuration(callSeconds)}</span>`;
+    }, 1200);
+  }
+
+  function endCall(){
+    clearTimeout(connectTimeout);
+    clearInterval(timerInterval);
+    timerInterval = null;
+    callOverlay.classList.remove('open');
+
+    history.unshift({
+      number: currentNumber,
+      time: new Date(),
+      duration: callSeconds
+    });
+    history = history.slice(0, 25);
+
+    currentNumber = '';
+    render();
+    renderHistory();
+  }
+
+  endCallBtn.addEventListener('click', endCall);
+
+  function renderHistory(){
+    if (history.length === 0){
+      historyList.innerHTML = '<li class="history-empty">No calls yet — dial a number to get started</li>';
+      return;
+    }
+    historyList.innerHTML = history.map(item => `
+      <li class="history-item">
+        <span class="history-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.8.9.6 0 1 .5 1 1v3.4c0 .6-.4 1-1 1C10.6 21.3 2.7 13.4 2.7 3.8c0-.6.4-1 1-1H7c.6 0 1 .4 1 1 .1 1.3.4 2.6.9 3.8.1.4.1.7-.2 1l-2.1 2.2z" stroke="#7b8a6b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="history-main">
+          <div class="history-number">${item.number}</div>
+          <div class="history-meta">${formatRelative(item.time)} · Outgoing</div>
+        </span>
+        <span class="history-duration">${formatDuration(item.duration)}</span>
+      </li>
+    `).join('');
+  }
+
+  function formatDuration(s){
+    const m = Math.floor(s / 60).toString().padStart(2, '0');
+    const sec = (s % 60).toString().padStart(2, '0');
+    return `${m}:${sec}`;
+  }
+
+  function formatRelative(date){
+    const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+    if (diff < 10) return 'Just now';
+    if (diff < 60) return `${diff}s ago`;
+    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+    return date.toLocaleDateString();
+  }
+
+  // keyboard support
+  window.addEventListener('keydown', (e) => {
+    if (callOverlay.classList.contains('open')){
+      if (e.key === 'Escape') endCall();
+      return;
+    }
+    if (/^[0-9*#]$/.test(e.key)) pressDigit(e.key);
+    else if (e.key === 'Backspace'){ currentNumber = ''; render(); }
+    else if (e.key === 'Enter') startCall();
+  });
+
+  render();
+  renderHistory();
+</script>
+</body>
+</html>
